@@ -1,0 +1,42 @@
+﻿<UserControl x:Class="AssetAccounting.Views.Administration.LogView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:vmadm="clr-namespace:AssetAccounting.ViewModels.Administration"
+             mc:Ignorable="d"
+             d:DataContext="{d:DesignInstance Type=vmadm:LogViewModel, IsDesignTimeCreatable=False}">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!-- Панель керування журналом дій -->
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,10">
+            <Button Content="Оновити" Command="{Binding LoadLogsCommand}" Margin="0,0,8,0" />
+            <Button Content="Експорт CSV" Command="{Binding ExportCsvCommand}" Margin="0,0,8,0" />
+            <Button Content="Експорт Excel" Command="{Binding ExportExcelCommand}" Margin="0,0,8,0" />
+            <Button Content="Очистити журнал" Command="{Binding ClearLogsCommand}" />
+        </StackPanel>
+
+        <!-- Таблиця записів журналу аудиту -->
+        <DataGrid Grid.Row="1"
+                  ItemsSource="{Binding Logs}"
+                  Margin="0,0,0,10">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Час" Binding="{Binding Timestamp, StringFormat={}{0:yyyy-MM-dd HH:mm:ss}}" Width="165" />
+                <DataGridTextColumn Header="Користувач" Binding="{Binding Username, TargetNullValue='—'}" Width="150" />
+                <DataGridTextColumn Header="Дія" Binding="{Binding Action}" Width="*" />
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <!-- Рядок статусу -->
+        <TextBlock Grid.Row="2"
+                   Text="{Binding StatusMessage}"
+                   Foreground="#374151"
+                   FontSize="12.5"
+                   TextWrapping="Wrap" />
+    </Grid>
+</UserControl>

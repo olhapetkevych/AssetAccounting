@@ -1,0 +1,46 @@
+﻿<UserControl x:Class="AssetAccounting.Views.Assets.AssetsWorkspaceView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:vmassets="clr-namespace:AssetAccounting.ViewModels.Assets"
+             xmlns:local="clr-namespace:AssetAccounting.Views.Assets"
+             mc:Ignorable="d"
+             d:DataContext="{d:DesignInstance Type=vmassets:AssetsWorkspaceViewModel, IsDesignTimeCreatable=False}">
+
+    <UserControl.Resources>
+        <DataTemplate DataType="{x:Type vmassets:AssetsViewModel}">
+            <local:AssetsCatalogView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vmassets:AssetOperationsViewModel}">
+            <local:AssetOperationsView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vmassets:AssetOperationHistoryViewModel}">
+            <local:AssetOperationHistoryView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vmassets:DepreciationViewModel}">
+            <local:DepreciationView />
+        </DataTemplate>
+    </UserControl.Resources>
+
+    <DockPanel LastChildFill="True">
+        <!-- 2-й рівень навігації + інформація про поточний обраний актив -->
+        <Border DockPanel.Dock="Top" Background="#FFFFFF" Padding="12,8" BorderBrush="#E5E7EB" BorderThickness="0,0,0,1">
+            <DockPanel LastChildFill="False">
+                <StackPanel Orientation="Horizontal">
+                    <Button Content="Каталог" Command="{Binding ShowCatalogCommand}" Margin="0,0,6,0" Padding="10,5" />
+                    <Button Content="Операції" Command="{Binding ShowOperationsCommand}" Margin="0,0,6,0" Padding="10,5" />
+                    <Button Content="Історія операцій" Command="{Binding ShowOperationLogCommand}" Margin="0,0,6,0" Padding="10,5" />
+                    <Button Content="Амортизація" Command="{Binding ShowDepreciationCommand}" Margin="0,0,6,0" Padding="10,5" />
+                </StackPanel>
+
+                <Border DockPanel.Dock="Right" Background="#EEF2FF" CornerRadius="4" Padding="10,4">
+                    <TextBlock Text="{Binding SelectedAssetSummary}" FontWeight="Medium" Foreground="#1E3A8A" />
+                </Border>
+            </DockPanel>
+        </Border>
+
+        <!-- Контейнер відображення активної підвкладки -->
+        <ContentControl Content="{Binding CurrentSubView}" Margin="12" />
+    </DockPanel>
+</UserControl>

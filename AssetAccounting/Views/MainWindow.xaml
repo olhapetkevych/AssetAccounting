@@ -1,0 +1,81 @@
+﻿<Window x:Class="AssetAccounting.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:vm="clr-namespace:AssetAccounting.ViewModels"
+        xmlns:vmassets="clr-namespace:AssetAccounting.ViewModels.Assets"
+        xmlns:vmadm="clr-namespace:AssetAccounting.ViewModels.Administration"
+        xmlns:vmlookups="clr-namespace:AssetAccounting.ViewModels.Lookups"
+        xmlns:views="clr-namespace:AssetAccounting.Views"
+        xmlns:viewsassets="clr-namespace:AssetAccounting.Views.Assets"
+        xmlns:viewsadm="clr-namespace:AssetAccounting.Views.Administration"
+        xmlns:viewslookups="clr-namespace:AssetAccounting.Views.Lookups"
+        mc:Ignorable="d"
+        d:DataContext="{d:DesignInstance Type=vm:MainWindowViewModel, IsDesignTimeCreatable=False}"
+        Title="Облік активів" Height="720" Width="1180"
+        WindowStartupLocation="CenterScreen">
+
+    <Window.Resources>
+        <DataTemplate DataType="{x:Type vmassets:AssetsWorkspaceViewModel}">
+            <viewsassets:AssetsWorkspaceView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vmadm:UsersViewModel}">
+            <viewsadm:UsersView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vmlookups:CategoriesViewModel}">
+            <viewslookups:CategoriesView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vmlookups:LocationsViewModel}">
+            <viewslookups:LocationsView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vmadm:LogViewModel}">
+            <viewsadm:LogView />
+        </DataTemplate>
+
+        <BooleanToVisibilityConverter x:Key="BoolToVis" />
+    </Window.Resources>
+
+    <DockPanel LastChildFill="True">
+        <!-- Верхня панель: користувач і кнопки входу/виходу -->
+        <Border DockPanel.Dock="Top" Background="#F3F4F6" Padding="12,8" BorderBrush="#E5E7EB" BorderThickness="0,0,0,1">
+            <DockPanel LastChildFill="False">
+                <TextBlock Text="AssetAccounting" FontWeight="SemiBold" FontSize="15" VerticalAlignment="Center" />
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                    <TextBlock Text="{Binding CurrentUserLabel}" VerticalAlignment="Center" Margin="0,0,12,0" />
+                    <Button Content="Увійти / Змінити" Command="{Binding OpenLoginCommand}" Padding="10,4" Margin="0,0,6,0" />
+                    <Button Content="Вийти" Command="{Binding LogoutCommand}" Padding="10,4" />
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <!-- Ліве меню верхнього рівня -->
+        <Border DockPanel.Dock="Left" Width="195" Background="#1F2937" Padding="8">
+            <StackPanel>
+                <Button Content="Активи" Command="{Binding ShowAssetsCommand}" Margin="0,0,0,6" Padding="10,8" />
+                <Button Content="Категорії"
+                        Command="{Binding ShowCategoriesCommand}"
+                        Visibility="{Binding CanManageCategories, Converter={StaticResource BoolToVis}}"
+                        Margin="0,0,0,6"
+                        Padding="10,8" />
+                <Button Content="Локації"
+                        Command="{Binding ShowLocationsCommand}"
+                        Visibility="{Binding CanManageLocations, Converter={StaticResource BoolToVis}}"
+                        Margin="0,0,0,6"
+                        Padding="10,8" />
+                <Button Content="Журнал дій"
+                        Command="{Binding ShowLogCommand}"
+                        Visibility="{Binding CanManageLog, Converter={StaticResource BoolToVis}}"
+                        Margin="0,0,0,6"
+                        Padding="10,8" />
+                <Button Content="Користувачі"
+                        Command="{Binding ShowUsersCommand}"
+                        Visibility="{Binding CanManageUsers, Converter={StaticResource BoolToVis}}"
+                        Padding="10,8" />
+            </StackPanel>
+        </Border>
+
+        <!-- Основна область активного розділу -->
+        <ContentControl Content="{Binding CurrentSection}" Margin="12" />
+    </DockPanel>
+</Window>

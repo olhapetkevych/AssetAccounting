@@ -1,0 +1,130 @@
+﻿<Window x:Class="AssetAccounting.Views.LoginWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:vm="clr-namespace:AssetAccounting.ViewModels"
+        mc:Ignorable="d"
+        d:DataContext="{d:DesignInstance Type=vm:LoginViewModel, IsDesignTimeCreatable=False}"
+        Title="Вхід у систему"
+        Width="400"
+        SizeToContent="Height"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        ShowInTaskbar="False"
+        Background="#F4F6F9">
+
+    <Window.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolToVis" />
+    </Window.Resources>
+
+    <Border Margin="16"
+            Padding="24"
+            Background="White"
+            CornerRadius="10"
+            BorderBrush="#E2E8F0"
+            BorderThickness="1">
+        <StackPanel>
+            <!-- Заголовок -->
+            <TextBlock Text="Авторизація"
+                       FontSize="22"
+                       FontWeight="SemiBold"
+                       Foreground="#0F172A"
+                       Margin="0,0,0,4" />
+
+            <TextBlock Text="{Binding CurrentUserDisplay, StringFormat='Поточний статус: {0}'}"
+                       FontSize="12.5"
+                       Foreground="#64748B"
+                       Margin="0,0,0,20" />
+
+            <!-- Логін -->
+            <TextBlock Text="Логін"
+                       FontSize="13"
+                       FontWeight="Medium"
+                       Foreground="#334155"
+                       Margin="0,0,0,6" />
+            <TextBox x:Name="UsernameTextBox"
+                     Text="{Binding Username, UpdateSourceTrigger=PropertyChanged}"
+                     Padding="10,8"
+                     FontSize="14"
+                     BorderBrush="#CBD5E1"
+                     BorderThickness="1"
+                     Margin="0,0,0,14" />
+
+            <!-- Пароль -->
+            <TextBlock Text="Пароль"
+                       FontSize="13"
+                       FontWeight="Medium"
+                       Foreground="#334155"
+                       Margin="0,0,0,6" />
+            <PasswordBox x:Name="PasswordBox"
+                         PasswordChanged="PasswordBox_OnPasswordChanged"
+                         Padding="10,8"
+                         FontSize="14"
+                         BorderBrush="#CBD5E1"
+                         BorderThickness="1"
+                         Margin="0,0,0,14" />
+
+            <!-- Повідомлення про статус / помилку -->
+            <Border Background="#FEF2F2"
+                    BorderBrush="#FECACA"
+                    BorderThickness="1"
+                    CornerRadius="6"
+                    Padding="10,8"
+                    Margin="0,0,0,16">
+                <Border.Style>
+                    <Style TargetType="Border">
+                        <Setter Property="Visibility" Value="Visible" />
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding StatusMessage}" Value="{x:Null}">
+                                <Setter Property="Visibility" Value="Collapsed" />
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding StatusMessage}" Value="">
+                                <Setter Property="Visibility" Value="Collapsed" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </Border.Style>
+
+                <TextBlock Text="{Binding StatusMessage}"
+                           Foreground="#B91C1C"
+                           FontSize="12.5"
+                           TextWrapping="Wrap" />
+            </Border>
+
+            <!-- Кнопки дій -->
+            <Grid Margin="0,4,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="8" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <Button Grid.Column="0"
+                        Content="Скасувати"
+                        Click="CancelButton_Click"
+                        IsCancel="True"
+                        Padding="14,8"
+                        FontSize="13"
+                        Background="White"
+                        Foreground="#475569"
+                        BorderBrush="#CBD5E1"
+                        Cursor="Hand" />
+
+                <Button Grid.Column="4"
+                        Content="Увійти"
+                        Command="{Binding LoginCommand}"
+                        IsDefault="True"
+                        Padding="18,8"
+                        FontSize="13"
+                        FontWeight="SemiBold"
+                        Background="#2563EB"
+                        Foreground="White"
+                        BorderBrush="#2563EB"
+                        Cursor="Hand" />
+            </Grid>
+        </StackPanel>
+    </Border>
+</Window>
