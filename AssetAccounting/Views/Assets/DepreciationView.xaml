@@ -53,7 +53,7 @@
         <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,10">
             <Button Content="Розрахувати" Command="{Binding CalculateCommand}" Margin="0,0,8,0" />
             <Button Content="Експорт CSV" Command="{Binding ExportCsvCommand}" Margin="0,0,8,0" />
-            <Button Content="Експорт Excel" Command="{Binding ExportExcelCommand}" />
+            <Button Content="Експорт Excel" Command="{Binding ExportExcelCommand}" Margin="0,0,8,0" />
         </StackPanel>
 
         <!-- Графік амортизації -->

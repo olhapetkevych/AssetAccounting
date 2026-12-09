@@ -14,12 +14,30 @@
             <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
 
-        <!-- Панель дій над активами -->
-        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,10">
-            <Button Content="Новий актив" Command="{Binding NewAssetCommand}" Margin="0,0,8,0" />
-            <Button Content="Зберегти" Command="{Binding SaveAssetCommand}" Margin="0,0,8,0" />
-            <Button Content="Видалити" Command="{Binding DeleteAssetCommand}" />
-        </StackPanel>
+        <!-- Панель дій та швидкого пошуку -->
+        <Grid Grid.Row="0" Margin="0,0,0,10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <!-- Кнопки керування -->
+            <StackPanel Grid.Column="0" Orientation="Horizontal">
+                <Button Content="Новий актив" Command="{Binding NewAssetCommand}" Margin="0,0,8,0" />
+                <Button Content="Зберегти" Command="{Binding SaveAssetCommand}" Margin="0,0,8,0" />
+                <Button Content="Видалити" Command="{Binding DeleteAssetCommand}" Margin="0,0,8,0" />
+            </StackPanel>
+
+            <!-- Поле живого пошуку -->
+            <StackPanel Grid.Column="2" Orientation="Horizontal" HorizontalAlignment="Right">
+                <TextBlock Text="🔍 Пошук:" VerticalAlignment="Center" Margin="0,0,8,0" Foreground="#4B5563" FontWeight="Medium" />
+                <TextBox Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}" 
+                         Width="220" 
+                         Padding="6,4" 
+                         VerticalAlignment="Center" />
+            </StackPanel>
+        </Grid>
 
         <!-- Основна частина: таблиця активів + форма картки -->
         <Grid Grid.Row="1" Margin="0,0,0,12">
@@ -68,7 +86,7 @@
                 <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
                     <Button Content="Сформувати звіт" Command="{Binding LoadAssetsReportCommand}" Margin="0,0,8,0" />
                     <Button Content="Експорт CSV" Command="{Binding ExportAssetsReportCommand}" Margin="0,0,8,0" />
-                    <Button Content="Експорт Excel" Command="{Binding ExportAssetsReportExcelCommand}" />
+                    <Button Content="Експорт Excel" Command="{Binding ExportAssetsReportExcelCommand}" Margin="0,0,8,0" />
                 </StackPanel>
 
                 <DataGrid ItemsSource="{Binding AssetsReport}" MaxHeight="180">

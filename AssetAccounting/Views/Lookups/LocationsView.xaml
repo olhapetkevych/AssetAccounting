@@ -18,7 +18,7 @@
             <Button Content="Оновити" Command="{Binding RefreshCommand}" Margin="0,0,8,0" />
             <Button Content="Нова локація" Command="{Binding NewLocationCommand}" Margin="0,0,8,0" />
             <Button Content="Зберегти" Command="{Binding SaveLocationCommand}" Margin="0,0,8,0" />
-            <Button Content="Видалити" Command="{Binding DeleteLocationCommand}" />
+            <Button Content="Видалити" Command="{Binding DeleteLocationCommand}" Margin="0,0,8,0" />
         </StackPanel>
 
         <!-- Таблиця локацій + форма редагування -->

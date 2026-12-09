@@ -19,6 +19,8 @@ namespace AssetAccounting.ViewModels.Assets
 
         private Asset? _selectedAsset;
         private string? _statusMessage;
+        private string _searchText = string.Empty;
+        private List<Asset> _allAssets = [];
 
         private static readonly ExportFormatSpec AssetsCsvSpec = new(
             "Експорт звіту в CSV",
@@ -36,8 +38,22 @@ namespace AssetAccounting.ViewModels.Assets
             "Експорт XLSX",
             "Звіт у форматі Excel успішно експортовано.");
 
-        public ObservableCollection<Asset> Assets { get; }
+        public ObservableCollection<Asset> Assets { get; } = [];
         public ObservableCollection<AssetReportItem> AssetsReport { get; } = [];
+
+        public string SearchText
+        {
+            get => _searchText;
+            set
+            {
+                if (_searchText != value)
+                {
+                    _searchText = value;
+                    OnPropertyChanged(nameof(SearchText));
+                    ApplyFilter();
+                }
+            }
+        }
 
         public Asset? SelectedAsset
         {
@@ -89,8 +105,6 @@ namespace AssetAccounting.ViewModels.Assets
             _reportService = reportService ?? throw new ArgumentNullException(nameof(reportService));
             _dialogService = dialogService ?? throw new ArgumentNullException(nameof(dialogService));
 
-            Assets = new ObservableCollection<Asset>(_assetService.GetAllAssets());
-
             NewAssetCommand = new RelayCommand(CreateNewAsset, CanCreate);
             SaveAssetCommand = new RelayCommand(SaveAsset, CanSave);
             DeleteAssetCommand = new RelayCommand(DeleteAsset, CanDelete);
@@ -101,6 +115,8 @@ namespace AssetAccounting.ViewModels.Assets
             ExportAssetsReportExcelCommand = new RelayCommand(ExportAssetsReportExcel, CanExportAssetsReport);
 
             CurrentUser.Changed += RefreshCommands;
+
+            RefreshAssets();
         }
 
         private static bool CanEditAssets() =>
@@ -198,10 +214,24 @@ namespace AssetAccounting.ViewModels.Assets
 
         public void RefreshAssets(int? selectAssetId = null)
         {
-            var freshAssets = _assetService.GetAllAssets();
+            _allAssets = _assetService.GetAllAssets();
+            ApplyFilter(selectAssetId);
+        }
+
+        private void ApplyFilter(int? selectAssetId = null)
+        {
+            var query = _allAssets.AsEnumerable();
+
+            if (!string.IsNullOrWhiteSpace(SearchText))
+            {
+                string term = SearchText.Trim();
+                query = query.Where(a =>
+                    (!string.IsNullOrEmpty(a.Name) && a.Name.Contains(term, StringComparison.OrdinalIgnoreCase)) ||
+                    (!string.IsNullOrEmpty(a.InventoryNumber) && a.InventoryNumber.Contains(term, StringComparison.OrdinalIgnoreCase)));
+            }
 
             Assets.Clear();
-            foreach (var asset in freshAssets)
+            foreach (var asset in query)
             {
                 Assets.Add(asset);
             }

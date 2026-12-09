@@ -71,6 +71,7 @@
                 <Button Content="Користувачі"
                         Command="{Binding ShowUsersCommand}"
                         Visibility="{Binding CanManageUsers, Converter={StaticResource BoolToVis}}"
+                        Margin="0,0,0,6"
                         Padding="10,8" />
             </StackPanel>
         </Border>

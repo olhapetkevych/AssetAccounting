@@ -19,7 +19,7 @@
             <Button Content="Оновити" Command="{Binding RefreshCommand}" Margin="0,0,8,0" />
             <Button Content="Новий користувач" Command="{Binding NewUserCommand}" Margin="0,0,8,0" />
             <Button Content="Зберегти" Command="{Binding SaveUserCommand}" Margin="0,0,8,0" />
-            <Button Content="Видалити" Command="{Binding DeleteUserCommand}" />
+            <Button Content="Видалити" Command="{Binding DeleteUserCommand}" Margin="0,0,8,0" />
         </StackPanel>
 
         <!-- Таблиця користувачів + форма редагування -->
