@@ -26,7 +26,7 @@
             <StackPanel Grid.Column="0" Orientation="Horizontal">
                 <Button Content="Новий актив" Command="{Binding NewAssetCommand}" Margin="0,0,8,0" />
                 <Button Content="Зберегти" Command="{Binding SaveAssetCommand}" Margin="0,0,8,0" />
-                <Button Content="Видалити" Command="{Binding DeleteAssetCommand}" Margin="0,0,8,0" />
+                <Button Content="Видалити" Command="{Binding DeleteAssetCommand}" />
             </StackPanel>
 
             <!-- Поле живого пошуку -->
@@ -51,11 +51,13 @@
                       ItemsSource="{Binding Assets}"
                       SelectedItem="{Binding SelectedAsset}">
                 <DataGrid.Columns>
-                    <DataGridTextColumn Header="Інв№" Binding="{Binding InventoryNumber}" Width="100" />
+                    <DataGridTextColumn Header="Інв№" Binding="{Binding InventoryNumber}" Width="90" />
                     <DataGridTextColumn Header="Назва" Binding="{Binding Name}" Width="*" />
-                    <DataGridTextColumn Header="Первісна вартість" Binding="{Binding PurchaseValue, StringFormat={}{0:N2}}" Width="130" />
-                    <DataGridTextColumn Header="Дата придбання" Binding="{Binding PurchaseDate, StringFormat={}{0:yyyy-MM-dd}}" Width="125" />
-                    <DataGridCheckBoxColumn Header="Списаний" Binding="{Binding IsWrittenOff}" Width="80" />
+                    <DataGridTextColumn Header="Категорія" Binding="{Binding Category.Name, TargetNullValue='—'}" Width="110" />
+                    <DataGridTextColumn Header="Локація" Binding="{Binding Location.Name, TargetNullValue='—'}" Width="110" />
+                    <DataGridTextColumn Header="Первісна вартість" Binding="{Binding PurchaseValue, StringFormat={}{0:N2}}" Width="120" />
+                    <DataGridTextColumn Header="Дата придбання" Binding="{Binding PurchaseDate, StringFormat={}{0:yyyy-MM-dd}}" Width="110" />
+                    <DataGridCheckBoxColumn Header="Списаний" Binding="{Binding IsWrittenOff}" Width="75" />
                 </DataGrid.Columns>
             </DataGrid>
 
@@ -68,6 +70,12 @@
 
                     <TextBlock Text="Інвентарний номер" Margin="0,0,0,3" />
                     <TextBox Text="{Binding InventoryNumber, UpdateSourceTrigger=PropertyChanged}" Padding="6,4" Margin="0,0,0,8" />
+
+                    <TextBlock Text="Категорія" Margin="0,0,0,3" />
+                    <ComboBox Text="{Binding Category.Name, TargetNullValue='Не вказано'}" IsReadOnly="True" IsEditable="True" Padding="6,4" Margin="0,0,0,8" />
+
+                    <TextBlock Text="Місцезнаходження (локація)" Margin="0,0,0,3" />
+                    <TextBox Text="{Binding Location.Name, TargetNullValue='Не вказано'}" IsEnabled="False" IsReadOnly="True" Padding="6,4" Margin="0,0,0,8" />
 
                     <TextBlock Text="Первісна вартість" Margin="0,0,0,3" />
                     <TextBox Text="{Binding PurchaseValue, UpdateSourceTrigger=PropertyChanged}" Padding="6,4" Margin="0,0,0,8" />
@@ -86,7 +94,7 @@
                 <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
                     <Button Content="Сформувати звіт" Command="{Binding LoadAssetsReportCommand}" Margin="0,0,8,0" />
                     <Button Content="Експорт CSV" Command="{Binding ExportAssetsReportCommand}" Margin="0,0,8,0" />
-                    <Button Content="Експорт Excel" Command="{Binding ExportAssetsReportExcelCommand}" Margin="0,0,8,0" />
+                    <Button Content="Експорт Excel" Command="{Binding ExportAssetsReportExcelCommand}" />
                 </StackPanel>
 
                 <DataGrid ItemsSource="{Binding AssetsReport}" MaxHeight="180">

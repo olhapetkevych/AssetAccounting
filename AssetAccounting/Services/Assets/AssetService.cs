@@ -1,6 +1,7 @@
 ﻿using AssetAccounting.Data;
 using AssetAccounting.Models;
 using AssetAccounting.Services.Administration;
+using Microsoft.EntityFrameworkCore;
 
 namespace AssetAccounting.Services.Assets
 {
@@ -9,13 +10,11 @@ namespace AssetAccounting.Services.Assets
         private readonly Func<AppDbContext> _contextFactory;
         private readonly LogService _logService;
 
-        // Дозволяє викликати new AssetService() без параметрів у ViewModel
         public AssetService()
             : this(() => new AppDbContextFactory().CreateDbContext([]))
         {
         }
 
-        // Щоб передати свою фабрику або інший спосіб створення контексту
         public AssetService(Func<AppDbContext> contextFactory, LogService? logService = null)
         {
             _contextFactory = contextFactory ?? throw new ArgumentNullException(nameof(contextFactory));
@@ -25,7 +24,11 @@ namespace AssetAccounting.Services.Assets
         public List<Asset> GetAllAssets()
         {
             using var context = _contextFactory();
-            return [.. context.Assets];
+            return [.. context.Assets
+                .AsNoTracking()
+                .Include(a => a.Category)
+                .Include(a => a.Location)
+                .OrderBy(a => a.InventoryNumber)];
         }
 
         public void SaveAsset(Asset asset)
@@ -36,13 +39,13 @@ namespace AssetAccounting.Services.Assets
             {
                 context.Assets.Add(asset);
                 _logService.WriteLog($"Створено актив '{asset.Name}' (Інв№ {asset.InventoryNumber}).");
-            }  
+            }
             else
             {
                 context.Assets.Update(asset);
                 _logService.WriteLog($"Оновлено актив '{asset.Name}' (Інв№ {asset.InventoryNumber}).");
             }
-                
+
             context.SaveChanges();
         }
 
